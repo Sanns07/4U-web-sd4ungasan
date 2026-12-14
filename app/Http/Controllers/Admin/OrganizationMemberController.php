@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\OrganizationMemberRequest;
 use App\Models\OrganizationMember;
 use App\Models\Teacher;
+use App\Services\ImageOptimizerService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
@@ -16,6 +17,8 @@ use Throwable;
 
 class OrganizationMemberController extends Controller
 {
+    public function __construct(private readonly ImageOptimizerService $imageOptimizer) {}
+
     public function index(): View
     {
         $members = OrganizationMember::query()
@@ -74,7 +77,9 @@ class OrganizationMemberController extends Controller
     private function persist(OrganizationMemberRequest $request, OrganizationMember $organizationMember, string $action): RedirectResponse
     {
         $oldPhoto = $organizationMember->photo_path;
-        $newPhoto = $request->file('photo')?->store('organization-members', 'public');
+        $newPhoto = $request->file('photo')
+            ? $this->imageOptimizer->storeAndOptimize($request->file('photo'), 'organization-members', 800, 800, 82)
+            : null;
 
         try {
             $data = Arr::except($request->validated(), ['photo']);

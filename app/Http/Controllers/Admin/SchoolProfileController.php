@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SchoolProfileRequest;
 use App\Models\SchoolProfile;
+use App\Services\ImageOptimizerService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
@@ -14,6 +15,8 @@ use Throwable;
 
 class SchoolProfileController extends Controller
 {
+    public function __construct(private readonly ImageOptimizerService $imageOptimizer) {}
+
     public function edit(): View
     {
         return view('admin.school-profile.edit', ['profile' => SchoolProfile::query()->first()]);
@@ -23,7 +26,9 @@ class SchoolProfileController extends Controller
     {
         $profile = SchoolProfile::query()->first();
         $oldLogo = $profile?->logo_path;
-        $newLogo = $request->file('logo')?->store('school-logos', 'public');
+        $newLogo = $request->file('logo')
+            ? $this->imageOptimizer->storeAndOptimize($request->file('logo'), 'school-logos', 600, 600, 85)
+            : null;
 
         try {
             $data = Arr::except($request->validated(), ['logo']);

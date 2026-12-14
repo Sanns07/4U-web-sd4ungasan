@@ -40,7 +40,7 @@ Tidak ada route privat `/guru/*`, registrasi publik, Portal Guru, akun/role oran
 ## Kebutuhan lokal
 
 - Docker Engine 29+ dan Docker Compose v2 untuk bootstrap baru dengan Compose.
-- Port host `8080` untuk web dan `3307` untuk MySQL.
+- Port host `8083` untuk web dan `3308` untuk MySQL.
 - Alternatif non-Docker: PHP **8.3+** (image proyek memakai 8.4), Composer 2, Node.js 22, dan MySQL 8.4/MariaDB yang kompatibel.
 - Ekstensi PHP: `pdo_mysql`, `mbstring`, `dom`, `fileinfo`, dan OpenSSL.
 
@@ -60,7 +60,7 @@ docker compose exec app php artisan migrate --seed
 docker compose exec app php artisan storage:link
 ```
 
-Buka `http://localhost:8080`, lalu cek `http://localhost:8080/up`.
+Buka `http://localhost:8083`, lalu cek `http://localhost:8083/up`.
 
 Untuk menghentikan aplikasi tanpa menghapus database:
 

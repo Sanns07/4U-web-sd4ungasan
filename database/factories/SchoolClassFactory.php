@@ -13,8 +13,8 @@ class SchoolClassFactory extends Factory
     {
         return [
             'academic_period_id' => AcademicPeriod::factory(),
-            'name' => fake()->unique()->randomElement(['X-1', 'X-2', 'XI IPA 1', 'XI IPS 1']),
-            'grade_level' => 11,
+            'name' => fake()->unique()->randomElement(['1A', '2A', '3A', '4A', '5A', '6A']),
+            'grade_level' => fake()->numberBetween(1, 6),
             'room' => 'Ruang '.fake()->numberBetween(1, 20),
             'is_active' => true,
         ];

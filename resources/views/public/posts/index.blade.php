@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="hero-home d-flex align-items-center py-5">
-        <img src="{{ asset('image/hero-informasi.jpg') }}" alt="Informasi dan Berita SD No. 4 Ungasan" style="object-fit:cover;">
+        <img src="{{ asset('image/hero-informasi.jpg') }}" alt="Informasi dan Berita SD No. 4 Ungasan" style="object-fit:cover;" fetchpriority="high" decoding="async">
         <div class="container py-lg-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
@@ -42,7 +42,7 @@
 
             @if ($featuredPost)
                 <article class="card news-card news-card-featured card-hover mb-5"><div class="row g-0">
-                    <div class="col-lg-7">@if ($featuredPost->cover_image_path)<img class="w-100 h-100" src="{{ asset('storage/'.ltrim($featuredPost->cover_image_path, '/')) }}" alt="{{ $featuredPost->cover_alt_text }}">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $featuredPost->title }}"><span>{{ $featuredPost->cover_alt_text ?: $featuredPost->title }}</span></div>@endif</div>
+                    <div class="col-lg-7">@if ($featuredPost->cover_image_path)<img class="w-100 h-100" src="{{ asset('storage/'.ltrim($featuredPost->cover_image_path, '/')) }}" alt="{{ $featuredPost->cover_alt_text }}" loading="lazy" decoding="async">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $featuredPost->title }}"><span>{{ $featuredPost->cover_alt_text ?: $featuredPost->title }}</span></div>@endif</div>
                     <div class="col-lg-5"><div class="card-body p-4 p-lg-5 h-100 d-flex flex-column justify-content-center"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><span class="badge {{ $featuredPost->type->value === 'berita' ? 'badge-news' : 'badge-announcement' }}">{{ ucfirst($featuredPost->type->value) }}</span><span class="small text-muted-warm">{{ $featuredPost->published_at->locale('id')->translatedFormat('j F Y') }}</span></div><h2 class="display-6">{{ $featuredPost->title }}</h2>@if($featuredPost->excerpt)<p class="text-muted-warm">{{ $featuredPost->excerpt }}</p>@endif<a class="stretched-link fw-semibold text-forest" href="{{ route('information.show', ['post' => $featuredPost->slug]) }}">Baca selengkapnya <span aria-hidden="true">→</span></a></div></div>
                 </div></article>
 
@@ -50,7 +50,7 @@
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                         @foreach ($remainingPosts as $post)
                             <div class="col"><article class="card news-card card-hover h-100">
-                                @if ($post->cover_image_path)<img class="card-img-top" src="{{ asset('storage/'.ltrim($post->cover_image_path, '/')) }}" alt="{{ $post->cover_alt_text }}">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $post->title }}"><span>{{ $post->cover_alt_text ?: $post->title }}</span></div>@endif
+                                @if ($post->cover_image_path)<img class="card-img-top" src="{{ asset('storage/'.ltrim($post->cover_image_path, '/')) }}" alt="{{ $post->cover_alt_text }}" loading="lazy" decoding="async">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $post->title }}"><span>{{ $post->cover_alt_text ?: $post->title }}</span></div>@endif
                                 <div class="card-body p-4"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><span class="badge {{ $post->type->value === 'berita' ? 'badge-news' : 'badge-announcement' }}">{{ ucfirst($post->type->value) }}</span><span class="small text-muted-warm">{{ $post->published_at->locale('id')->translatedFormat('j F Y') }}</span></div><h2 class="card-title h3">{{ $post->title }}</h2>@if($post->excerpt)<p class="text-muted-warm">{{ $post->excerpt }}</p>@endif<a class="stretched-link fw-semibold text-forest" href="{{ route('information.show', ['post' => $post->slug]) }}">{{ $post->type->value === 'berita' ? 'Baca selengkapnya' : 'Baca informasi' }} →</a></div>
                             </article></div>
                         @endforeach

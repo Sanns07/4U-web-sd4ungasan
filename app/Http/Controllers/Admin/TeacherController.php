@@ -6,6 +6,7 @@ use App\Enums\Gender;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TeacherRequest;
 use App\Models\Teacher;
+use App\Services\ImageOptimizerService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,8 @@ use Throwable;
 
 class TeacherController extends Controller
 {
+    public function __construct(private readonly ImageOptimizerService $imageOptimizer) {}
+
     public function index(Request $request): View
     {
         $teachers = Teacher::query()
@@ -91,7 +94,9 @@ class TeacherController extends Controller
     private function persist(TeacherRequest $request, Teacher $teacher, string $action): RedirectResponse
     {
         $oldPhoto = $teacher->photo_path;
-        $newPhoto = $request->file('photo')?->store('teachers', 'public');
+        $newPhoto = $request->file('photo')
+            ? $this->imageOptimizer->storeAndOptimize($request->file('photo'), 'teachers', 800, 800, 82)
+            : null;
 
         try {
             $data = Arr::except($request->validated(), ['photo']);

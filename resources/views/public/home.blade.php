@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="hero-home d-flex align-items-center py-5">
-        <img src="{{ asset('image/hero-beranda.jpg') }}" alt="Gedung SD No. 4 Ungasan" style="object-fit:cover;">
+        <img src="{{ asset('image/hero-beranda.jpg') }}" alt="Gedung SD No. 4 Ungasan" style="object-fit:cover;" fetchpriority="high" decoding="async">
         <div class="container py-lg-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
@@ -67,7 +67,7 @@
                     <div class="{{ $latestPosts->count() > 1 ? 'col-lg-7' : 'col-12' }}">
                         <article class="card news-card news-card-featured card-hover h-100">
                             @if ($featuredPost->cover_image_path)
-                                <img class="card-img-top" src="{{ asset('storage/'.ltrim($featuredPost->cover_image_path, '/')) }}" alt="{{ $featuredPost->cover_alt_text }}">
+                                <img class="card-img-top" src="{{ asset('storage/'.ltrim($featuredPost->cover_image_path, '/')) }}" alt="{{ $featuredPost->cover_alt_text }}" loading="lazy" decoding="async">
                             @else
                                 <div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $featuredPost->title }}"><span>{{ $featuredPost->cover_alt_text ?: $featuredPost->title }}</span></div>
                             @endif
@@ -112,7 +112,7 @@
                         @forelse ($featuredTeachers as $teacher)
                             <div class="col-6 {{ $loop->last ? 'pt-5' : '' }}">
                                 @if ($teacher->photo_path)
-                                    <img class="w-100 media-placeholder--portrait" src="{{ asset('storage/'.ltrim($teacher->photo_path, '/')) }}" alt="Potret {{ $teacher->name }}">
+                                    <img class="w-100 media-placeholder--portrait" src="{{ asset('storage/'.ltrim($teacher->photo_path, '/')) }}" alt="Potret {{ $teacher->name }}" loading="lazy" decoding="async">
                                 @else
                                     <div class="media-placeholder media-placeholder--light media-placeholder--portrait" role="img" aria-label="Potret {{ $teacher->name }}"><span>Potret {{ $teacher->name }}</span></div>
                                 @endif

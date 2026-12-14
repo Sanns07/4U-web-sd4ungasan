@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="hero-home d-flex align-items-center py-5">
-        <img src="{{ asset('image/hero-guru.jpeg') }}" alt="Suasana mengajar SD No. 4 Ungasan" style="object-fit:cover;">
+        <img src="{{ asset('image/hero-guru.jpeg') }}" alt="Suasana mengajar SD No. 4 Ungasan" style="object-fit:cover;" fetchpriority="high" decoding="async">
         <div class="container py-lg-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
@@ -27,7 +27,7 @@
         <div class="container">
             <form class="filter-panel rounded p-3 p-md-4 mb-5" action="{{ route('teachers.index') }}" method="get" role="search">
                 <div class="row g-3 align-items-end">
-                    <div class="col-md-7"><label class="form-label" for="teacherSearch">Cari guru</label><input class="form-control" id="teacherSearch" name="q" type="search" value="{{ $search }}" placeholder="Contoh: Ayu Lestari atau Matematika"></div>
+                    <div class="col-md-7"><label class="form-label" for="teacherSearch">Cari guru</label><input class="form-control" id="teacherSearch" name="q" type="search" value="{{ $search }}" placeholder="Contoh: Ayu Lestari atau Kelas 2"></div>
                     <div class="col-md-3"><label class="form-label" for="teacherSubject">Bidang mengajar</label><select class="form-select" id="teacherSubject" name="bidang"><option value="">Semua bidang</option>@foreach ($fields as $option)<option value="{{ $option }}" @selected($field === $option)>{{ $option }}</option>@endforeach</select></div>
                     <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Cari Guru</button></div>
                 </div>
@@ -39,7 +39,7 @@
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
                     @foreach ($teachers as $teacher)
                         <div class="col"><article class="card teacher-card card-hover h-100">
-                            @if ($teacher->photo_path)<img class="card-img-top" src="{{ asset('storage/'.ltrim($teacher->photo_path, '/')) }}" alt="Potret {{ $teacher->name }}">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Potret {{ $teacher->name }}"><span>Potret {{ $teacher->name }}</span></div>@endif
+                            @if ($teacher->photo_path)<img class="card-img-top" src="{{ asset('storage/'.ltrim($teacher->photo_path, '/')) }}" alt="Potret {{ $teacher->name }}" loading="lazy" decoding="async">@else<div class="media-placeholder media-placeholder--light" role="img" aria-label="Potret {{ $teacher->name }}"><span>Potret {{ $teacher->name }}</span></div>@endif
                             <div class="card-body p-4"><h3 class="card-title h4 mb-1">{{ $teacher->name }}</h3><p class="small fw-semibold text-forest mb-2">{{ $teacher->public_title ?: 'Tenaga Pendidik' }}</p><p class="small text-muted-warm mb-0">Pendidik aktif yang mendampingi proses belajar dan perkembangan siswa.</p></div>
                         </article></div>
                     @endforeach

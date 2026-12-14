@@ -29,7 +29,7 @@ class SchoolClassRequest extends AdminRequest
                     ->where(fn ($query) => $query->where('academic_period_id', $this->input('academic_period_id')))
                     ->ignore($schoolClass),
             ],
-            'grade_level' => ['required', 'integer', 'between:10,12'],
+            'grade_level' => ['required', 'integer', 'between:1,6'],
             'room' => ['nullable', 'string', 'max:80'],
             'homeroom_teacher_id' => [
                 'nullable', 'integer',
@@ -58,6 +58,7 @@ class SchoolClassRequest extends AdminRequest
     {
         return [
             'name.unique' => 'Nama kelas sudah digunakan pada periode yang dipilih.',
+            'grade_level.between' => 'Tingkat kelas SD harus dipilih dari kelas 1 sampai 6.',
             'homeroom_teacher_id.exists' => 'Wali kelas harus berasal dari data guru aktif.',
         ];
     }

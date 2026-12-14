@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="hero-home d-flex align-items-center py-5">
-        <img src="{{ asset('image/hero-profil.jpeg') }}" alt="Profil SD No. 4 Ungasan" style="object-fit:cover;">
+        <img src="{{ asset('image/hero-profil.jpeg') }}" alt="Profil SD No. 4 Ungasan" style="object-fit:cover;" fetchpriority="high" decoding="async">
         <div class="container py-lg-4">
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
@@ -28,7 +28,7 @@
             <div class="row g-5 align-items-center">
                 <div class="col-lg-6">
                     <div class="portrait-frame">
-                        <div class="media-placeholder media-placeholder--light p-5"><img class="mw-100 h-auto" src="{{ asset('image/logo_sekolah.png') }}" alt="Logo {{ $schoolProfile?->school_name ?: 'SD No. 4 Ungasan' }}" style="max-height: 280px; object-fit: contain;"></div>
+                        <div class="media-placeholder media-placeholder--light p-5"><img class="mw-100 h-auto" src="{{ $schoolProfile?->logo_path ? asset('storage/'.ltrim($schoolProfile->logo_path, '/')) : asset('image/logo_sekolah.png') }}" alt="Logo {{ $schoolProfile?->school_name ?: 'SD No. 4 Ungasan' }}" style="max-height: 280px; object-fit: contain;" loading="lazy" decoding="async"></div>
                     </div>
                 </div>
                 <div class="col-lg-6">
@@ -86,7 +86,7 @@
                                 <article class="org-item">
                                     <div class="card card-hover">
                                         @if ($memberPhoto)
-                                            <div class="row g-0"><div class="col-sm-4"><img class="w-100 h-100" src="{{ asset('storage/'.ltrim($memberPhoto, '/')) }}" alt="Potret {{ $member->displayName() }}"></div><div class="col-sm-8"><div class="card-body p-4"><span class="badge {{ $member->category->value === 'komite' ? 'badge-announcement' : 'badge-news' }} mb-3">{{ $member->category->label() }}</span><h3 class="h3 mb-1">{{ $member->displayName() }}</h3><p class="text-muted-warm mb-0">{{ $member->position_name }}</p></div></div></div>
+                                            <div class="row g-0"><div class="col-sm-4"><img class="w-100 h-100" src="{{ asset('storage/'.ltrim($memberPhoto, '/')) }}" alt="Potret {{ $member->displayName() }}" loading="lazy" decoding="async"></div><div class="col-sm-8"><div class="card-body p-4"><span class="badge {{ $member->category->value === 'komite' ? 'badge-announcement' : 'badge-news' }} mb-3">{{ $member->category->label() }}</span><h3 class="h3 mb-1">{{ $member->displayName() }}</h3><p class="text-muted-warm mb-0">{{ $member->position_name }}</p></div></div></div>
                                         @else
                                             <div class="card-body p-4"><span class="badge {{ $member->category->value === 'komite' ? 'badge-announcement' : 'badge-news' }} mb-3">{{ $member->category->label() }}</span><h3 class="h4 mb-1">{{ $member->displayName() }}</h3><p class="text-muted-warm mb-0">{{ $member->position_name }}</p></div>
                                         @endif

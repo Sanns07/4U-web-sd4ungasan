@@ -26,10 +26,14 @@ class SchoolClassAndEnrollmentManagementTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('success');
 
-        $class = SchoolClass::query()->where('name', 'X IPA 1')->firstOrFail();
-        $this->actingAs($admin)->put("/admin/kelas/{$class->id}", $this->classData($period, $teacher, ['name' => 'X IPA 2']))
+        $class = SchoolClass::query()->where('name', '1A')->firstOrFail();
+        $this->actingAs($admin)->put("/admin/kelas/{$class->id}", $this->classData($period, $teacher, ['name' => '1B', 'grade_level' => 6]))
             ->assertSessionDoesntHaveErrors();
-        $this->assertSame('X IPA 2', $class->fresh()->name);
+        $this->assertSame('1B', $class->fresh()->name);
+        $this->assertSame(6, $class->fresh()->grade_level);
+
+        $this->actingAs($admin)->post('/admin/kelas', $this->classData($period, $teacher, ['name' => 'Kelas 7', 'grade_level' => 7]))
+            ->assertSessionHasErrors('grade_level');
 
         $this->actingAs($admin)->delete("/admin/kelas/{$class->id}")->assertSessionHas('success');
         $this->assertDatabaseMissing('classes', ['id' => $class->id]);
@@ -46,7 +50,8 @@ class SchoolClassAndEnrollmentManagementTest extends TestCase
         $teacher = Teacher::factory()->create();
         $class = SchoolClass::factory()->create([
             'academic_period_id' => $period->id,
-            'name' => 'X IPA 1',
+            'name' => '1A',
+            'grade_level' => 1,
         ]);
         $student = Student::factory()->create();
         StudentEnrollment::query()->create([
@@ -189,9 +194,9 @@ class SchoolClassAndEnrollmentManagementTest extends TestCase
     {
         return array_merge([
             'academic_period_id' => $period->id,
-            'name' => 'X IPA 1',
-            'grade_level' => 10,
-            'room' => 'Ruang X-1',
+            'name' => '1A',
+            'grade_level' => 1,
+            'room' => 'Ruang 1',
             'homeroom_teacher_id' => $teacher->id,
             'is_active' => '1',
         ], $overrides);

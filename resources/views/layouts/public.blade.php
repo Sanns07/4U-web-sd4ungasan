@@ -4,6 +4,7 @@
     $publicSchoolPhone = $schoolProfile?->phone ?: '(0361) 701 234';
     $publicSchoolEmail = $schoolProfile?->email ?: 'info@sd4ungasan.sch.id';
     $publicSchoolAddress = $schoolProfile?->address ?: 'Jl. Uluwatu, Ungasan, Kuta Selatan, Badung, Bali';
+    $publicSchoolLogo = $schoolProfile?->logo_path ? asset('storage/'.ltrim($schoolProfile->logo_path, '/')) : asset('image/logo_sekolah.png');
 @endphp
 <!doctype html>
 <html lang="id">
@@ -22,7 +23,7 @@
             <div class="container py-2">
                 <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}" aria-label="{{ $publicSchoolName }}, beranda">
                     <span class="school-mark overflow-hidden p-1 bg-white" aria-hidden="true">
-                        <img class="h-100 w-100" src="{{ asset('image/logo_sekolah.png') }}" alt="Logo {{ $publicSchoolName }}" style="object-fit: contain;">
+                        <img class="h-100 w-100" src="{{ $publicSchoolLogo }}" alt="Logo {{ $publicSchoolName }}" style="object-fit: contain;" decoding="async">
                     </span>
                     <span class="d-flex flex-column">
                         <span class="brand-wordmark">{{ $publicSchoolName }}</span>
@@ -61,7 +62,7 @@
                 <div class="col-lg-5">
                     <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="{{ route('home') }}">
                         <span class="school-mark overflow-hidden p-1 bg-white" aria-hidden="true">
-                            <img class="h-100 w-100" src="{{ asset('image/logo_sekolah.png') }}" alt="Logo {{ $publicSchoolName }}" style="object-fit: contain;">
+                            <img class="h-100 w-100" src="{{ $publicSchoolLogo }}" alt="Logo {{ $publicSchoolName }}" style="object-fit: contain;" loading="lazy" decoding="async">
                         </span>
                         <span class="font-serif fs-4 text-white">{{ $publicSchoolName }}</span>
                     </a>

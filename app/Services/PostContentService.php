@@ -18,7 +18,10 @@ use Throwable;
 
 class PostContentService
 {
-    public function __construct(private readonly PostHtmlSanitizer $sanitizer) {}
+    public function __construct(
+        private readonly PostHtmlSanitizer $sanitizer,
+        private readonly ImageOptimizerService $imageOptimizer,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $data
@@ -313,13 +316,7 @@ class PostContentService
             return null;
         }
 
-        $path = $file->store($directory, 'public');
-
-        if (! is_string($path) || $path === '') {
-            throw new RuntimeException('File gambar tidak dapat disimpan.');
-        }
-
-        return $path;
+        return $this->imageOptimizer->storeAndOptimize($file, $directory, 1600, 1600, 80);
     }
 
     /** @param iterable<string> $paths */
