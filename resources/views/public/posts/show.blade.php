@@ -16,9 +16,9 @@
         </header>
 
         @if ($post->cover_image_path)
-            <figure class="container-xl px-0 px-sm-3 mb-0"><img class="article-cover" src="{{ asset('storage/'.ltrim($post->cover_image_path, '/')) }}" alt="{{ $post->cover_alt_text }}" decoding="async"></figure>
+            <figure class="container article-shell mb-0"><img class="article-cover" src="{{ asset('storage/'.ltrim($post->cover_image_path, '/')) }}" alt="{{ $post->cover_alt_text }}" decoding="async"></figure>
         @else
-            <div class="container-xl px-0 px-sm-3"><div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $post->title }}"><span>{{ $post->cover_alt_text ?: $post->title }}</span></div></div>
+            <div class="container article-shell"><div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $post->title }}"><span>{{ $post->cover_alt_text ?: $post->title }}</span></div></div>
         @endif
 
         <div class="container article-shell section-space-sm article-body">

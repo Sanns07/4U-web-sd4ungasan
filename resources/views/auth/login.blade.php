@@ -12,7 +12,7 @@
                             <span class="school-mark overflow-hidden p-1 bg-white" aria-hidden="true"><img class="h-100 w-100" src="{{ asset('image/logo_sekolah.png') }}" alt="" style="object-fit: contain;"></span>
                             <span class="font-serif fs-4">SD No. 4 Ungasan</span>
                         </a>
-                        <div class="col-xl-9"><span class="eyebrow eyebrow-light">Portal akademik</span><blockquote class="display-5 mb-3">“Belajar adalah perjalanan yang tumbuh dari kebiasaan kecil setiap hari.”</blockquote><p class="text-white-50 mb-0">Siswa melihat jadwal kelas; admin mengelola data akademik.</p></div>
+                        <div class="col-xl-9"><span class="eyebrow eyebrow-light">Portal akademik</span><blockquote class="display-5 mb-0">“Belajar adalah perjalanan yang tumbuh dari kebiasaan kecil setiap hari.”</blockquote></div>
                     </div>
                 </aside>
                 <section class="col-lg-6 d-flex align-items-center p-3 p-sm-5" aria-labelledby="login-title">
@@ -37,9 +37,8 @@
                             @csrf
                             <div class="mb-3">
                                 <label class="form-label" for="username">Username <span class="text-danger" aria-hidden="true">*</span></label>
-                                <input @class(['form-control', 'is-invalid' => $errors->any()]) id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="username" required autofocus aria-describedby="usernameHelp">
+                                <input @class(['form-control', 'is-invalid' => $errors->any()]) id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="username" required autofocus>
                                 <div class="invalid-feedback">Periksa kembali username dan password.</div>
-                                <div class="form-text" id="usernameHelp">Siswa dapat menggunakan NISN sebagai username awal.</div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" for="password">Password <span class="text-danger" aria-hidden="true">*</span></label>
@@ -54,7 +53,6 @@
                             </div>
                             <button class="btn btn-primary btn-lg w-100" type="submit">Masuk ke Portal <span class="ms-2" aria-hidden="true">→</span></button>
                         </form>
-                        <div class="mt-4 p-3 rounded border border-soft bg-white bg-opacity-50"><p class="small fw-semibold mb-1">Akses terbatas</p><p class="small text-muted-warm mb-0">Tidak tersedia registrasi publik. Akun siswa dan admin dibuat serta dikelola oleh sekolah.</p></div>
                     </div>
                 </section>
             </div>

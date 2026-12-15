@@ -379,14 +379,15 @@ h5,
 }
 
 .news-card .card-img-top {
-  height: 230px;
+  height: 280px;
+  object-fit: cover;
   filter: saturate(0.78);
 }
 .news-card > .media-placeholder,
-.news-card .row .media-placeholder { min-height: 230px; height: 100%; }
-.news-card-featured > .media-placeholder { min-height: 390px; }
+.news-card .row .media-placeholder { min-height: 280px; height: 100%; }
+.news-card-featured > .media-placeholder { min-height: 280px; }
 
-.news-card-featured .card-img-top { height: 390px; }
+.news-card-featured .card-img-top { height: 280px; }
 
 .news-card .card-title {
   font-size: 1.55rem;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portal siswa read-only berisi identitas ringkas dan jadwal kelas.">
+    <meta name="description" content="Portal siswa berisi identitas ringkas dan jadwal kelas.">
     <title>@yield('title', 'Jadwal Saya — Portal Siswa')</title>
     <link rel="icon" type="image/png" href="{{ asset('image/logo_sekolah.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

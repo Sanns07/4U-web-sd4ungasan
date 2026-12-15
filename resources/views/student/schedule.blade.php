@@ -3,7 +3,7 @@
 @section('content')
     <header class="portal-page-head">
         <div class="container">
-            <span class="eyebrow">Portal akademik · read-only</span>
+            <span class="eyebrow">Portal akademik</span>
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
                 <div><h1 class="mb-2">{{ isset($student) ? 'Jadwal belajar '.$student->name.'.' : 'Jadwal belajar siswa.' }}</h1><p class="text-muted-warm mb-0">Informasi kelas dan jadwal mingguan dari periode akademik aktif.</p></div>
                 <span class="portal-period">Data akun siswa</span>

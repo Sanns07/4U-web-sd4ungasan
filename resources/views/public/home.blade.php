@@ -82,7 +82,12 @@
                     @if ($latestPosts->count() > 1)
                         <div class="col-lg-5 d-grid gap-4">
                             @foreach ($latestPosts->skip(1) as $post)
-                                <article class="card news-card card-hover">
+                                <article class="card news-card card-hover h-100">
+                                    @if ($post->cover_image_path)
+                                        <img class="card-img-top" src="{{ asset('storage/'.ltrim($post->cover_image_path, '/')) }}" alt="{{ $post->cover_alt_text }}" loading="lazy" decoding="async">
+                                    @else
+                                        <div class="media-placeholder media-placeholder--light" role="img" aria-label="Sampul {{ $post->title }}"><span>{{ $post->cover_alt_text ?: $post->title }}</span></div>
+                                    @endif
                                     <div class="card-body p-4">
                                         <div class="d-flex flex-wrap gap-2 align-items-center mb-3"><span class="badge {{ $post->type->value === 'berita' ? 'badge-news' : 'badge-announcement' }}">{{ ucfirst($post->type->value) }}</span><span class="small text-muted-warm">{{ $post->published_at->locale('id')->translatedFormat('j F Y') }}</span></div>
                                         <h3 class="card-title">{{ $post->title }}</h3>

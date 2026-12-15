@@ -7,7 +7,7 @@
 @section('content')
     <header class="admin-page-head">
         <div class="admin-breadcrumb"><span><a href="{{ route('admin.dashboard') }}">Admin</a></span><span><a href="{{ route('admin.posts.index') }}">Berita &amp; Pengumuman</a></span><span>{{ $editing ? 'Edit' : 'Tulis' }}</span></div>
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3"><div><span class="eyebrow">Editor konten</span><h1>{{ $editing ? 'Edit berita/pengumuman.' : 'Tulis berita/pengumuman.' }}</h1><p class="text-muted-warm mb-0">HTML dibersihkan di server; gambar inline hanya berasal dari storage aplikasi.</p></div>@if($editing)<a class="btn btn-outline-primary" href="{{ route('admin.posts.preview', $post) }}">Preview Tersimpan</a>@endif</div>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3"><div><span class="eyebrow">Editor konten</span><h1>{{ $editing ? 'Edit berita/pengumuman.' : 'Tulis berita/pengumuman.' }}</h1></div>@if($editing)<a class="btn btn-outline-primary" href="{{ route('admin.posts.preview', $post) }}">Preview Tersimpan</a>@endif</div>
     </header>
     @include('admin.partials.validation-errors')
 
